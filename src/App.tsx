@@ -27,12 +27,17 @@ export default function App() {
   return (
     <AppShell currentRoute={currentRoute} onNavigate={navigate}>
       {currentRoute.id === 'home' ? null : (
-        <section className="page-hero animate-rise">
-          <p className="page-eyebrow">{currentRoute.eyebrow}</p>
-          <div className="page-hero-copy">
-            <div>
-              <h1 className="page-title">{currentRoute.title}</h1>
-              <p className="page-description">{currentRoute.summary}</p>
+        <section className="workspace-banner animate-rise">
+          <div className="workspace-banner-copy">
+            <p className="page-eyebrow">{currentRoute.eyebrow}</p>
+            <h1 className="page-title">{currentRoute.title}</h1>
+            <p className="page-description">{currentRoute.summary}</p>
+          </div>
+
+          <div className="workspace-banner-meta">
+            <div className="workspace-banner-tags">
+              <span className="workspace-chip">Browser-only</span>
+              <span className="workspace-chip">No upload</span>
             </div>
             <p className="page-detail">{currentRoute.detail}</p>
           </div>
@@ -46,7 +51,7 @@ export default function App() {
           fallback={
             <section className="panel result-panel animate-rise delayed-one">
               <div className="empty-state">
-                <p>正在加载工具模块…</p>
+                <p>正在载入工作区…</p>
               </div>
             </section>
           }

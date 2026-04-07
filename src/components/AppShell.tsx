@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { ArrowRight, CloudUpload, LockKeyhole, Sparkles } from 'lucide-react';
+import { ArrowRight, LockKeyhole, Sparkles, WandSparkles } from 'lucide-react';
 import { appRoutes, type AppRoute } from '../lib/router';
 
 interface AppShellProps extends PropsWithChildren {
@@ -8,24 +8,34 @@ interface AppShellProps extends PropsWithChildren {
 }
 
 export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) {
+  const isHome = currentRoute.id === 'home';
+  const actionLabel = isHome ? '进入图像处理' : '返回首页';
+  const actionTarget = currentRoute.id === 'home' ? '/image' : '/';
+
   return (
-    <div className="app-shell">
-      <div className="page-backdrop">
-        <div className="backdrop-orb orb-one" />
-        <div className="backdrop-orb orb-two" />
-        <div className="backdrop-orb orb-three" />
+    <div className={`app-shell route-${currentRoute.id}`}>
+      <div className="page-backdrop" aria-hidden="true">
+        <div className="backdrop-grid" />
+        <div className="backdrop-glow glow-one" />
+        <div className="backdrop-glow glow-two" />
+        <div className="backdrop-glow glow-three" />
+        <div className="backdrop-beam beam-one" />
+        <div className="backdrop-beam beam-two" />
       </div>
 
       <header className="site-header">
-        <button className="brand-lockup" onClick={() => onNavigate('/')}>
-          <span className="brand-mark">
-            <Sparkles size={18} />
-          </span>
-          <span>
-            <strong>工具箱</strong>
-            <small>本地处理 · 轻量高效</small>
-          </span>
-        </button>
+        <div className="brand-area">
+          <button className="brand-lockup" onClick={() => onNavigate('/')}>
+            <span className="brand-mark">
+              <Sparkles size={18} />
+            </span>
+            <span className="brand-copy">
+              <strong>工具箱</strong>
+              <small>Image / PDF / Password</small>
+            </span>
+          </button>
+          <p className="brand-summary">图像转换、PDF 导出与密码审计，全都留在当前浏览器。</p>
+        </div>
 
         <nav className="primary-nav" aria-label="主导航">
           {appRoutes.map((route) => (
@@ -39,15 +49,21 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
           ))}
         </nav>
 
-        <div className="header-kicker">
-          <span>
-            <CloudUpload size={14} />
-            Cloudflare Pages
-          </span>
-          <span>
-            <LockKeyhole size={14} />
-            Zero Upload
-          </span>
+        <div className="header-actions">
+          <div className="header-kicker">
+            <span>
+              <LockKeyhole size={14} />
+              本地处理
+            </span>
+            <span>
+              <WandSparkles size={14} />
+              静态前端
+            </span>
+          </div>
+          <button className="header-shortcut" onClick={() => onNavigate(actionTarget)}>
+            {actionLabel}
+            <ArrowRight size={14} />
+          </button>
         </div>
       </header>
 
@@ -56,11 +72,11 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
       </main>
 
       <footer className="site-footer">
-        <p>所有文件处理均在浏览器本地执行，站点可以直接构建并部署到 Cloudflare Pages。</p>
-        <button className="footer-link" onClick={() => onNavigate(currentRoute.id === 'home' ? '/image' : '/')}>
-          {currentRoute.id === 'home' ? '进入工具区' : '返回导航首页'}
-          <ArrowRight size={14} />
-        </button>
+        <p>所有处理都留在浏览器内，构建结果可直接作为静态站点部署。</p>
+        <div className="footer-meta" aria-label="产品属性">
+          <span>{currentRoute.eyebrow}</span>
+          <span>{isHome ? '3 个工作区' : '本地工作台'}</span>
+        </div>
       </footer>
     </div>
   );

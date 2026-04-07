@@ -169,9 +169,10 @@ export function PdfToolPage() {
     <section className="workspace-grid animate-rise delayed-one">
       <aside className="panel control-panel">
         <div className="panel-heading">
-          <div>
-            <p className="page-eyebrow">Input</p>
-            <h2>导入 PDF</h2>
+          <div className="panel-copy">
+            <p className="page-eyebrow">PDF Pipeline</p>
+            <h2>导入与渲染</h2>
+            <p className="panel-note">选择输出格式、渲染倍率和宽度限制，再把页面批量导出。</p>
           </div>
           <span className="status-pill">PDF.js</span>
         </div>
@@ -306,9 +307,10 @@ export function PdfToolPage() {
 
       <section className="panel result-panel">
         <div className="panel-heading">
-          <div>
+          <div className="panel-copy">
             <p className="page-eyebrow">Preview</p>
             <h2>转换结果</h2>
+            <p className="panel-note">这里保留每页预览、尺寸信息和单页下载入口。</p>
           </div>
           {status === 'processing' && (
             <div className="inline-status">

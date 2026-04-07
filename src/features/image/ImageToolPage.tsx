@@ -184,11 +184,12 @@ export function ImageToolPage() {
     <section className="workspace-grid animate-rise delayed-one">
       <aside className="panel control-panel">
         <div className="panel-heading">
-          <div>
-            <p className="page-eyebrow">Upload</p>
-            <h2>导入图片</h2>
+          <div className="panel-copy">
+            <p className="page-eyebrow">Image Pipeline</p>
+            <h2>导入与设置</h2>
+            <p className="panel-note">调整输出格式、尺寸和质量，右侧会持续刷新导出预测。</p>
           </div>
-          <span className="status-pill">本地预测</span>
+          <span className="status-pill">Live Estimate</span>
         </div>
 
         <FileDropzone
@@ -311,9 +312,10 @@ export function ImageToolPage() {
 
       <section className="panel result-panel">
         <div className="panel-heading">
-          <div>
+          <div className="panel-copy">
             <p className="page-eyebrow">Output</p>
-            <h2>转换预览</h2>
+            <h2>导出预览</h2>
+            <p className="panel-note">每张图片都会显示源文件体积、预测输出体积和尺寸。</p>
           </div>
           <div className="subtle-inline">
             <ImagePlus size={16} />

@@ -22,6 +22,8 @@ export function FileDropzone({
 }: FileDropzoneProps) {
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const isSelected = Boolean(selectedText);
+  const metaText = multiple ? '支持多选导入' : '单文件导入';
 
   function handleSelect(files: FileList | null) {
     if (!files || files.length === 0) {
@@ -69,14 +71,26 @@ export function FileDropzone({
         type="file"
         accept={accept}
         multiple={multiple}
-        onChange={(event) => handleSelect(event.target.files)}
+        onChange={(event) => {
+          handleSelect(event.target.files);
+          event.target.value = '';
+        }}
       />
-      <div className="dropzone-icon">
-        {selectedText ? <FileText size={22} /> : <UploadCloud size={22} />}
+      <div className="dropzone-head">
+        <div className="dropzone-icon">
+          {isSelected ? <FileText size={22} /> : <UploadCloud size={22} />}
+        </div>
+        <div className="dropzone-copy">
+          <strong>{title}</strong>
+          <p>{selectedText ?? hint}</p>
+        </div>
       </div>
-      <div className="dropzone-copy">
-        <strong>{title}</strong>
-        <p>{selectedText ?? hint}</p>
+
+      <div className="dropzone-meta">
+        <span>{metaText}</span>
+        <span className="dropzone-action">
+          {disabled ? '暂不可用' : isSelected ? '继续追加或替换' : '点击或拖拽到这里'}
+        </span>
       </div>
     </div>
   );

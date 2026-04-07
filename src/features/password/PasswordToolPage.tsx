@@ -71,9 +71,10 @@ export function PasswordToolPage() {
     <section className="workspace-grid animate-rise delayed-one">
       <aside className="panel control-panel">
         <div className="panel-heading">
-          <div>
-            <p className="page-eyebrow">Modes</p>
+          <div className="panel-copy">
+            <p className="page-eyebrow">Audit Modes</p>
             <h2>工作模式</h2>
+            <p className="panel-note">在对比、合并和复用审计之间切换，按当前模式导入 CSV。</p>
           </div>
           <span className="status-pill">CSV Local</span>
         </div>
@@ -215,9 +216,10 @@ export function PasswordToolPage() {
 
       <section className="panel result-panel">
         <div className="panel-heading">
-          <div>
+          <div className="panel-copy">
             <p className="page-eyebrow">Results</p>
             <h2>{mode === 'compare' ? '对比结果' : mode === 'merge' ? '可合并条目' : '复用审计'}</h2>
+            <p className="panel-note">结果按当前模式组织，所有解析与筛选都在浏览器内完成。</p>
           </div>
           <div className="subtle-inline">
             <ShieldCheck size={16} />
